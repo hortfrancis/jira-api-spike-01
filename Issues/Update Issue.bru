@@ -1,0 +1,35 @@
+meta {
+  name: Update Issue
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{jira_base_url}}/rest/api/3/issue/{{project_key}}-1
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fields": {
+      "summary": "Updated summary via API"
+    }
+  }
+}
+
+docs {
+  # Update Issue
+  
+  Updates an existing issue.
+  Replace the issue key with the one you want to update.
+}

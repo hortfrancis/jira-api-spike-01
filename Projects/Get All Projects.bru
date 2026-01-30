@@ -1,0 +1,23 @@
+meta {
+  name: Get All Projects
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{jira_base_url}}/rest/api/3/project
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+docs {
+  # Get All Projects
+  
+  Retrieves all projects visible to the authenticated user.
+  Useful for discovering project keys and IDs.
+}

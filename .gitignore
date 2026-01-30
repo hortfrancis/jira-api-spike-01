@@ -1,0 +1,9 @@
+# Bruno secret environment variables
+environments/Local.bru
+
+# Node modules (if you add any scripts later)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db

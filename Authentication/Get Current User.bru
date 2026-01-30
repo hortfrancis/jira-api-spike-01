@@ -1,0 +1,23 @@
+meta {
+  name: Get Current User
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{jira_base_url}}/rest/api/3/myself
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+docs {
+  # Get Current User
+  
+  Tests the authentication and retrieves information about the currently authenticated user.
+  This is a good first request to verify your credentials are working.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Get Issue
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{jira_base_url}}/rest/api/3/issue/{{project_key}}-1
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+docs {
+  # Get Issue
+  
+  Retrieves a single issue by its key (e.g., PROJ-123).
+  Replace the issue key in the URL with an actual issue from your project.
+}

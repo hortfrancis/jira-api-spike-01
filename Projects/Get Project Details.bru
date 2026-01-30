@@ -1,0 +1,23 @@
+meta {
+  name: Get Project Details
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{jira_base_url}}/rest/api/3/project/{{project_key}}
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+docs {
+  # Get Project Details
+  
+  Retrieves detailed information about a specific project.
+  Update the project_key variable in your environment.
+}

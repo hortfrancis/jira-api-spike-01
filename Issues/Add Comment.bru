@@ -1,0 +1,47 @@
+meta {
+  name: Add Comment
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{jira_base_url}}/rest/api/3/issue/{{project_key}}-1/comment
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "This is a comment added via the API."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+docs {
+  # Add Comment
+  
+  Adds a comment to an existing issue.
+  Comments also use the Atlassian Document Format (ADF).
+}

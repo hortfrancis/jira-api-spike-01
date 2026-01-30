@@ -1,0 +1,42 @@
+meta {
+  name: Search Issues
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{jira_base_url}}/rest/api/3/search
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+body:json {
+  {
+    "jql": "project = {{project_key}} ORDER BY created DESC",
+    "maxResults": 50,
+    "fields": [
+      "summary",
+      "status",
+      "assignee",
+      "created",
+      "updated"
+    ]
+  }
+}
+
+docs {
+  # Search Issues
+  
+  Search for issues using JQL (Jira Query Language).
+  This example searches for all issues in a project.
+  
+  Common JQL examples:
+  - "assignee = currentUser()"
+  - "status = 'In Progress'"
+  - "created >= -7d"
+}

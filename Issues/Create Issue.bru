@@ -1,0 +1,57 @@
+meta {
+  name: Create Issue
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{jira_base_url}}/rest/api/3/issue
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fields": {
+      "project": {
+        "key": "{{project_key}}"
+      },
+      "summary": "Test issue created via API",
+      "description": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This is a test issue created using the Jira REST API."
+              }
+            ]
+          }
+        ]
+      },
+      "issuetype": {
+        "name": "Task"
+      }
+    }
+  }
+}
+
+docs {
+  # Create Issue
+  
+  Creates a new issue in Jira.
+  Note: The description uses Atlassian Document Format (ADF).
+  You may need to adjust the issuetype based on your project configuration.
+}
