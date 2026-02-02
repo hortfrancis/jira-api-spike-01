@@ -20,6 +20,7 @@ This Bruno collection contains sample requests for exploring the Jira REST API v
    - `jira_base_url`: Your Jira instance URL (e.g., https://your-company.atlassian.net)
    - `jira_email`: Your Atlassian account email
    - `project_key`: A project key from your Jira instance (e.g., PROJ, DEV, etc.)
+   - `epic_key`: (Optional) An epic key to filter issues by parent (e.g., PROJ-123)
 3. In Bruno, set the secret variable:
    - Select the "Local" environment
    - Click the lock icon or settings
@@ -43,10 +44,14 @@ This Bruno collection contains sample requests for exploring the Jira REST API v
 
 ### Issues
 - **Search Issues** - Search for issues using JQL
+- **Search Issues with Links** - Search for issues including their issue links (filtered by parent epic)
 - **Get Issue** - Retrieve a single issue
 - **Create Issue** - Create a new issue
 - **Update Issue** - Update an existing issue
 - **Add Comment** - Add a comment to an issue
+
+### Meta
+- **Issue Link Types** - Get all available issue link types
 
 ## API Documentation
 

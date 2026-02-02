@@ -1,0 +1,23 @@
+meta {
+  name: Issue Link Types
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{jira_base_url}}/rest/api/3/issueLinkType
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+docs {
+  # Issue Link Types
+  
+  Retrieves all available issue link types in your Jira instance.
+  These define the relationships that can be created between issues (e.g., "blocks", "relates to").
+}

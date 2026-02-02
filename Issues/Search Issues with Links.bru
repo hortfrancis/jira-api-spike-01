@@ -1,0 +1,36 @@
+meta {
+  name: Search Issues with Links
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{jira_base_url}}/rest/api/3/search/jql
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{jira_email}}
+  password: {{jira_api_token}}
+}
+
+body:json {
+  {
+    "jql": "project = {{project_key}} AND parent = {{epic_key}} AND updated > -30d ORDER BY updated DESC",
+    "maxResults": 50,
+    "fields": [
+      "key",
+      "summary",
+      "issuelinks"
+    ]
+  }
+}
+
+docs {
+  # Search Issues with Links
+  
+  Searches for issues in a project and includes their issue links.
+  Uses the new /rest/api/3/search/jql endpoint which requires bounded queries.
+  The query includes "updated > -30d" to bound the search to the last 30 days.
+}
